@@ -13,10 +13,7 @@
     <div class="hero-content">
       <img src="img/intel-header-logo.svg" alt="Intel White Corporate Logo" class="hero-logo" />
       <h1>Sustainability Through the Ages</h1>
-      <p>
-        Explore Intel's journey through time, discovering how our commitment
-        to innovation has shaped a more sustainable future.
-      </p>
+      <p>Explore Intel's journey through time, discovering how our commitment to innovation has shaped a more sustainable future.</p>
     </div>
   </header>
 
@@ -33,6 +30,8 @@
     </div>
     </section>
 
+  <p class="scroll-hint">Scroll horizontally to view the timeline | Hover over cards to learn more</p>
+
   <section class="highlights-container">
     <div class="container">
       <h2 class="section-title">Our Sustainability Pillars</h2>
@@ -42,20 +41,23 @@
             <div class="card-icon" aria-hidden="true">🌍</div>
             <h3>Climate Action</h3>
             <p>Reducing greenhouse gas emissions and achieving carbon neutrality through innovative technologies.</p>
+            <button class="btn btn-primary mt-3">Learn More</button>
           </div>
         </div>
         <div class="col-12 col-md-4">
           <div class="highlight-card">
             <div class="card-icon" aria-hidden="true">💧</div>
             <h3>Water Stewardship</h3>
-            <p>Protecting and conserving water resources while promoting sustainable management.</p>
+            <p>Protecting and conserving water resources while promoting sustainable management across global operations.</p>
+            <button class="btn btn-primary mt-3">Learn More</button>
           </div>
         </div>
         <div class="col-12 col-md-4">
           <div class="highlight-card">
             <div class="card-icon" aria-hidden="true">🔄</div>
             <h3>Circular Economy</h3>
-            <p>Developing sustainable products and supply chains that minimize waste.</p>
+            <p>Developing sustainable products and supply chains that minimize waste and maximize resource efficiency.</p>
+            <button class="btn btn-primary mt-3">Learn More</button>
           </div>
         </div>
       </div>
@@ -63,7 +65,7 @@
   </section>
 
   <footer class="subscription-section">
-    <div class="container">
+    <div class="container text-center">
       <h3>Stay Updated on Our Journey</h3>
       <p>Subscribe to receive news on Intel's sustainability progress.</p>
       <form class="row g-3 justify-content-center" id="subscribeForm">
@@ -72,7 +74,7 @@
           <input type="email" class="form-control" id="emailInput" placeholder="Enter your email" required>
         </div>
         <div class="col-auto">
-          <button type="submit" class="btn btn-primary">Subscribe</button>
+          <button type="submit" class="btn btn-light-blue">Subscribe</button>
         </div>
       </form>
     </div>
@@ -84,11 +86,13 @@
       const timeline = document.querySelector('.timeline-container');
       const html = document.documentElement;
       
+      // Auto-detect RTL for bonus points
       const userLang = navigator.language || navigator.userLanguage;
       if (userLang.startsWith('ar') || userLang.startsWith('he')) {
         html.setAttribute('dir', 'rtl');
       }
 
+      // Smooth mousewheel horizontal scroll
       timeline.addEventListener('wheel', (evt) => {
         if (evt.deltaY !== 0) {
           evt.preventDefault();
