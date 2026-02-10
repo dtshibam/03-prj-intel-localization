@@ -13,7 +13,10 @@
     <div class="hero-content">
       <img src="img/intel-header-logo.svg" alt="Intel White Corporate Logo" class="hero-logo" />
       <h1>Sustainability Through the Ages</h1>
-      <p>Explore Intel's journey through time, discovering how our commitment to innovation has shaped a more sustainable future.</p>
+      <p>
+        Explore Intel's journey through time, discovering how our commitment
+        to innovation has shaped a more sustainable future.
+      </p>
     </div>
   </header>
 
@@ -23,14 +26,38 @@
         <h2>1968</h2>
         <h3>Intel Founded</h3>
       </div>
-      <img src="img/1.jpg" alt="Intel founders Robert Noyce and Gordon Moore" class="card-image" />
+      <img src="img/1.jpg" alt="Intel founders Robert Noyce and Gordon Moore at the company's start" class="card-image" />
       <div class="card-details">
         <p>Robert Noyce and Gordon Moore rename the newly formed company NM Electronics to Intel Corporation.</p>
       </div>
     </div>
-    </section>
 
-  <p class="scroll-hint">Scroll horizontally to view the timeline | Hover over cards to learn more</p>
+    <div class="milestone-card" tabindex="0">
+      <div class="card-header">
+        <h2>1971</h2>
+        <h3>First Microprocessor</h3>
+      </div>
+      <img src="img/2.jpg" alt="The Intel 4004 world's first microprocessor on a circuit board" class="card-image" />
+      <div class="card-details">
+        <p>Intel debuts the 4004, the world's first commercial microprocessor, igniting the revolution of computing.</p>
+      </div>
+    </div>
+
+    <div class="milestone-card" tabindex="0">
+      <div class="card-header">
+        <h2>2024</h2>
+        <h3>Sustainability Summit</h3>
+      </div>
+      <img src="img/9.jpg" alt="The Intel Sustainability Summit logo with green leaf and circuit patterns" class="card-image" />
+      <div class="card-details">
+        <p>Intel hosts its first Sustainability Summit, uniting suppliers and leaders for sustainable manufacturing.</p>
+      </div>
+    </div>
+  </section>
+
+  <p style="text-align: center; margin-top: 20px; font-family: sans-serif; color: #666;">
+    Scroll to view timeline | Hover over cards to learn more!
+  </p>
 
   <section class="highlights-container">
     <div class="container">
@@ -41,15 +68,15 @@
             <div class="card-icon" aria-hidden="true">🌍</div>
             <h3>Climate Action</h3>
             <p>Reducing greenhouse gas emissions and achieving carbon neutrality through innovative technologies.</p>
-            <button class="btn btn-primary mt-3">Learn More</button>
+            <button class="btn btn-outline-primary mt-3">Learn More</button>
           </div>
         </div>
         <div class="col-12 col-md-4">
           <div class="highlight-card">
             <div class="card-icon" aria-hidden="true">💧</div>
             <h3>Water Stewardship</h3>
-            <p>Protecting and conserving water resources while promoting sustainable management across global operations.</p>
-            <button class="btn btn-primary mt-3">Learn More</button>
+            <p>Protecting and conserving water resources while promoting sustainable management across operations.</p>
+            <button class="btn btn-outline-primary mt-3">Learn More</button>
           </div>
         </div>
         <div class="col-12 col-md-4">
@@ -57,7 +84,7 @@
             <div class="card-icon" aria-hidden="true">🔄</div>
             <h3>Circular Economy</h3>
             <p>Developing sustainable products and supply chains that minimize waste and maximize resource efficiency.</p>
-            <button class="btn btn-primary mt-3">Learn More</button>
+            <button class="btn btn-outline-primary mt-3">Learn More</button>
           </div>
         </div>
       </div>
@@ -65,7 +92,7 @@
   </section>
 
   <footer class="subscription-section">
-    <div class="container text-center">
+    <div class="container">
       <h3>Stay Updated on Our Journey</h3>
       <p>Subscribe to receive news on Intel's sustainability progress.</p>
       <form class="row g-3 justify-content-center" id="subscribeForm">
@@ -74,7 +101,7 @@
           <input type="email" class="form-control" id="emailInput" placeholder="Enter your email" required>
         </div>
         <div class="col-auto">
-          <button type="submit" class="btn btn-light-blue">Subscribe</button>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
         </div>
       </form>
     </div>
@@ -85,14 +112,14 @@
     document.addEventListener('DOMContentLoaded', () => {
       const timeline = document.querySelector('.timeline-container');
       const html = document.documentElement;
-      
-      // Auto-detect RTL for bonus points
+
+      // Auto-Detect Language
       const userLang = navigator.language || navigator.userLanguage;
-      if (userLang.startsWith('ar') || userLang.startsWith('he')) {
+      if (userLang.startsWith('ar') || userLang.startsWith('he') || userLang.startsWith('fa')) {
         html.setAttribute('dir', 'rtl');
       }
 
-      // Smooth mousewheel horizontal scroll
+      // Smooth RTL Scrolling
       timeline.addEventListener('wheel', (evt) => {
         if (evt.deltaY !== 0) {
           evt.preventDefault();
